@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "WorkshopSettings": {
+      "title": "WorkshopSettings",
+      "description": "Cilësimet e servisit për çdo përdorues (emri, synimi ditor i xhiros dhe statusi i të dhënave shembull).",
+      "type": "object",
+      "properties": {
+        "workshopName": { "type": "string", "description": "Emri i servisit." },
+        "dailyGoalLek": { "type": "integer", "description": "Synimi ditor i xhiros në Lek." },
+        "seeded": { "type": "boolean", "description": "A është kryer mbushja fillestare." },
+        "usingSampleData": { "type": "boolean", "description": "A po shfaqen ende të dhëna shembull." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Data e krijimit (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Data e përditësimit (FieldValue.serverTimestamp())." }
+      },
+      "required": ["workshopName", "dailyGoalLek", "seeded", "usingSampleData", "createdAt", "updatedAt"]
+    },
+    "ServiceRecord": {
+      "title": "ServiceRecord",
+      "description": "Regjistrim i shërbimit të kryer për një mjet.",
+      "type": "object",
+      "properties": {
+        "plate": { "type": "string", "description": "Targa e mjetit." },
+        "ownerName": { "type": "string", "description": "Emri i pronarit / klientit." },
+        "vehicleModel": { "type": "string", "description": "Marka dhe modeli i mjetit." },
+        "vin": { "type": "string", "description": "Numri VIN (opsional)." },
+        "category": { "type": "string", "enum": ["VAJ_FILTRA", "FRENA", "MOTOR", "TJERA"] },
+        "servicesText": { "type": "string", "description": "Përshkrimi i shërbimeve." },
+        "amountLek": { "type": "integer", "description": "Shuma totale në Lek." },
+        "paid": { "type": "boolean", "description": "A është paguar shërbimi." },
+        "clientId": { "type": "string", "description": "ID e klientit të lidhur (bosh nëse nuk ka)." },
+        "dateBucket": { "type": "string", "description": "Data YYYY-MM-DD për grupimin ditor." },
+        "mileageKm": { "type": "integer", "description": "Kilometrazhi aktual i mjetit (opsional)." },
+        "nextServiceKm": { "type": "integer", "description": "Kilometrazhi për shërbimin e radhës (opsional)." },
+        "nextServiceDate": { "type": "string", "description": "Data YYYY-MM-DD për shërbimin e radhës (opsional)." },
+        "consumedPartsSummary": { "type": "string", "description": "Përmbledhja e pjesëve të përdorura (opsional)." },
+        "clientCode": { "type": "string", "description": "Kodi i klientit/shërbimit për lidhjen me porositë e pjesëve (opsional)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()." }
+      },
+      "required": ["plate", "ownerName", "vehicleModel", "vin", "category", "servicesText", "amountLek", "paid", "clientId", "dateBucket", "createdAt", "updatedAt"]
+    },
+    "InventoryPart": {
+      "title": "InventoryPart",
+      "description": "Artikull/pjesë në inventarin e servisit.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "oemCode": { "type": "string" },
+        "category": { "type": "string", "enum": ["FILTRA", "VAJRA", "FRENA", "ELEKTRIKE", "TJERA"] },
+        "unitLabel": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "minQuantity": { "type": "integer" },
+        "unitPriceLek": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "oemCode", "category", "unitLabel", "quantity", "minQuantity", "unitPriceLek", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Furnitor i pjesëve me bilanc detyrimi.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "city": { "type": "string" },
+        "debtLek": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "city", "debtLek", "createdAt", "updatedAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Klient i servisit me bilanc detyrimi.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "vehicleInfo": { "type": "string" },
+        "debtLek": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "vehicleInfo", "debtLek", "createdAt", "updatedAt"]
+    },
+    "PurchaseOrder": {
+      "title": "PurchaseOrder",
+      "description": "Porosi furnizimi për pjesë këmbimi.",
+      "type": "object",
+      "properties": {
+        "poCode": { "type": "string" },
+        "partId": { "type": "string" },
+        "partName": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "unitLabel": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "totalCostLek": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PENDING", "RECEIVED"] },
+        "items": { "type": "array", "description": "Lista e pjesëve në porosi (opsional, për porosi me shumë pjesë)." },
+        "vin": { "type": "string", "description": "Numri VIN i mjetit për porosinë (opsional)." },
+        "vinPhotoBase64": { "type": "string", "description": "Foto e kompresuar JPEG në base64 e VIN për dërgim në WhatsApp (opsional)." },
+        "serviceId": { "type": "string", "description": "ID e shërbimit të lidhur (opsional)." },
+        "clientCode": { "type": "string", "description": "Kodi i klientit/shërbimit që lidh porosinë me mjetin (opsional)." },
+        "clientName": { "type": "string", "description": "Emri i klientit të shërbimit të lidhur (opsional)." },
+        "vehiclePlate": { "type": "string", "description": "Targa e mjetit të shërbimit të lidhur (opsional)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["poCode", "partId", "partName", "quantity", "unitLabel", "supplierId", "supplierName", "totalCostLek", "status", "createdAt", "updatedAt"]
+    },
+    "SupplierPayment": {
+      "title": "SupplierPayment",
+      "description": "Pagesë e regjistruar ndaj furnitorit me mandat foto opsional dhe lidhje me pjesën.",
+      "type": "object",
+      "properties": {
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "relatedPartName": { "type": "string" },
+        "relatedOrderId": { "type": "string" },
+        "amountLek": { "type": "integer" },
+        "note": { "type": "string" },
+        "receiptBase64": { "type": "string", "description": "Foto e kompresuar JPEG në base64 e mandatit (bosh nëse mungon)." },
+        "dateBucket": { "type": "string", "description": "Data YYYY-MM-DD." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["supplierId", "supplierName", "relatedPartName", "relatedOrderId", "amountLek", "note", "receiptBase64", "dateBucket", "createdAt", "updatedAt"]
+    },
+    "ClientPayment": {
+      "title": "ClientPayment",
+      "description": "Pagesë e arkëtuar nga klienti me datë dhe shënim opsional.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "amountLek": { "type": "integer" },
+        "note": { "type": "string" },
+        "dateBucket": { "type": "string", "description": "Data YYYY-MM-DD." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "clientName", "amountLek", "note", "dateBucket", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/WorkshopSettings" },
+      "description": "Cilësimet e servisit për përdoruesin."
+    },
+    "/users/{userId}/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceRecord" },
+      "description": "Historiku i mjeteve të servisuara."
+    },
+    "/users/{userId}/inventory/{partId}": {
+      "schema": { "$ref": "#/entities/InventoryPart" },
+      "description": "Inventari i pjesëve të këmbimit."
+    },
+    "/users/{userId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Furnitorët dhe detyrimet ndaj tyre."
+    },
+    "/users/{userId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Klientët dhe detyrimet e tyre ndaj servisit."
+    },
+    "/users/{userId}/purchaseOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/PurchaseOrder" },
+      "description": "Porositë e pjesëve te furnitorët."
+    },
+    "/users/{userId}/supplierPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/SupplierPayment" },
+      "description": "Historiku i pagesave ndaj furnitorëve me foto mandati."
+    },
+    "/users/{userId}/clientPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/ClientPayment" },
+      "description": "Historiku i arkëtimeve nga klientët."
+    }
+  }
+}

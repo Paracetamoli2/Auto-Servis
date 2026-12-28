@@ -1,0 +1,6 @@
+{
+  "name": "Auto Servis Kopaci",
+  "description": "Aplikacion Android për menaxhimin e auto-servisit: xhiro ditore, historiku i mjeteve, inventari i pjesëve, porositë dhe detyrimet me sinkronizim në Cloud (Firestore).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
